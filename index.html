@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff7ec">
+<title>Cute World Cake Flight · Kue imut dari seluruh dunia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <span class="cloud cloud--1"></span>
+  <span class="cloud cloud--2"></span>
+  <span class="cloud cloud--3"></span>
+  <span class="sparkle sparkle--1">✦</span>
+  <span class="sparkle sparkle--2">✦</span>
+  <span class="sparkle sparkle--3">✧</span>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Cute World Cake Flight — kembali ke bumi">
+    <span class="brand__mark" aria-hidden="true">🍰</span>
+    <span class="brand__text">
+      <strong>Cute World Cake Flight</strong>
+      <small>kue imut terbang ke pelukanmu~</small>
+    </span>
+  </a>
+  <button class="cartbtn" id="cartBtn" type="button" aria-label="Buka keranjang terbang">
+    <span class="cartbtn__plane" id="cartPlane" aria-hidden="true"></span>
+    <span class="cartbtn__text">Keranjang</span>
+    <span class="badge" id="badge" hidden>0</span>
+  </button>
+</header>
+
+<main>
+  <!-- ============ HALAMAN BUMI ============ -->
+  <section class="view" id="viewGlobe">
+    <div class="hero">
+      <p class="hero__kicker">✈️ Penerbangan manis keliling dunia</p>
+      <h1>Putar bumi, pilih kue! 🌍</h1>
+      <p class="hero__sub">Geser bumi pakai jari atau mouse, lalu ketuk pin kue imut di atas negaranya ya~</p>
+      <ul class="hero__pills">
+        <li>🍰 12 kue istimewa</li>
+        <li>🌏 12 negara</li>
+        <li>🧊 dikirim aman</li>
+      </ul>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="globeCanvas" aria-label="Bumi interaktif dengan pin kue dari berbagai negara"></canvas>
+      <p class="stage__hint" id="stageHint">geser aku~</p>
+      <p class="stage__badge">✈️ 12 kue siap terbang</p>
+      <div class="stage__spin">
+        <button type="button" id="spinLeft" aria-label="Putar bumi ke kiri">◀</button>
+        <button type="button" id="spinRight" aria-label="Putar bumi ke kanan">▶</button>
+      </div>
+      <div class="stage__zoom">
+        <button type="button" id="zoomIn" aria-label="Perbesar bumi">+</button>
+        <button type="button" id="zoomOut" aria-label="Perkecil bumi">−</button>
+      </div>
+    </div>
+
+    <div class="chips" id="chips" aria-label="Daftar kue dari seluruh dunia"></div>
+
+    <footer class="storefoot">
+      <p class="storefoot__title">Mampir juga ke rumah kue kami ya~</p>
+      <div class="social" id="socialGlobe"></div>
+    </footer>
+  </section>
+
+  <!-- ============ HALAMAN KABIN ============ -->
+  <section class="view" id="viewCabin" hidden>
+    <div class="cabinhead">
+      <a class="btn btn--ghost" href="#/" id="backBtn">← Kembali ke Bumi</a>
+      <span class="flighttag">Penerbangan <b>CWF-2026</b> · Kelas Manis</span>
+    </div>
+
+    <div class="cabinhero">
+      <h1>Kabin Keranjang Terbang ✈️</h1>
+      <p>Semua kue kesayanganmu sudah duduk manis dengan sabuk pengaman terpasang. Yuk cek pesananmu sebelum lepas landas~</p>
+    </div>
+
+    <div class="cabin-grid">
+      <section class="cabin" aria-label="Ilustrasi kabin pesawat berisi kue">
+        <div class="cabin__windows" aria-hidden="true">
+          <span class="win"></span>
+          <span class="win"></span>
+          <span class="win"></span>
+          <span class="win"></span>
+          <span class="win"></span>
+        </div>
+
+        <div class="cabin__crew">
+          <div class="crew" id="crewArt" aria-hidden="true"></div>
+          <div class="bubble" id="bubble" aria-live="polite"></div>
+        </div>
+
+        <div class="seats" id="seats"></div>
+        <p class="cabin__floor">✦ sabuk pengaman sudah terpasang ✦</p>
+      </section>
+
+      <aside class="panel">
+        <h2 class="panel__title">🧳 Penumpang kue</h2>
+        <div class="cartlist" id="cartList"></div>
+
+        <h2 class="panel__title">🎀 Pilih kemasan</h2>
+        <div class="opts" id="packs"></div>
+        <label class="switch">
+          <input type="checkbox" id="icePack" checked>
+          <span class="switch__box"></span>
+          <span class="switch__text">🧊 Ice pack perjalanan jauh <b>+Rp6.000</b></span>
+        </label>
+
+        <h2 class="panel__title">💌 Ucapan manis</h2>
+        <textarea id="note" rows="2" maxlength="140" placeholder="Contoh: Selamat ulang tahun ya, jangan nangis pas lilinnya ditiup~"></textarea>
+
+        <h2 class="panel__title">🧾 Ringkasan terbang</h2>
+        <div class="summary" id="summary"></div>
+
+        <div class="social" id="socialCabin"></div>
+
+        <button class="btn btn--pay" id="payBtn" type="button">Bayar Sekarang (Demo) 💸</button>
+        <p class="fineprint">Ini cuma simulasi ya, Kak. Tidak ada uang sungguhan yang terbang~</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
